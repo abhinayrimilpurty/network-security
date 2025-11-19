@@ -1,0 +1,23 @@
+defaultDeny: true
+
+allowIngressRules:
+  - name: allow-frontend-to-backend
+    targetPods:
+      app: backend
+    from:
+      - namespace: team-a
+        pods:
+          app: frontend
+    ports:
+      - port: 8080
+
+allowEgressRules:
+  - name: backend-to-db
+    targetPods:
+      app: backend
+    to:
+      - namespace: database
+        pods:
+          role: mysql
+    ports:
+      - port: 3306

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: network-policy
+description: Helm chart for managing Kubernetes NetworkPolicies
+type: application
+version: 1.0.0
+appVersion: 1.0.0

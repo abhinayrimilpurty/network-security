@@ -1,0 +1,7 @@
+defaultDeny: true
+
+namespaceIsolation:
+  enabled: true
+
+allowIngressRules: []
+allowEgressRules: []

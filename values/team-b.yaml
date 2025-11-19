@@ -1,0 +1,14 @@
+defaultDeny: true
+
+allowIngressRules:
+  - name: api-allow
+    targetPods:
+      app: api
+    from:
+      - namespace: team-b
+        pods:
+          app: proxy
+    ports:
+      - port: 9000
+
+allowEgressRules: []

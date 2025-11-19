@@ -1,0 +1,25 @@
+{{- range .Values.allowEgressRules }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-{{ .name }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- toYaml .targetPods | nindent 6 }}
+  egress:
+  - to:
+      {{- range .to }}
+      - namespaceSelector:
+          matchLabels:
+            name: {{ .namespace }}
+        podSelector:
+          matchLabels:
+            {{- toYaml .pods | nindent 12 }}
+      {{- end }}
+    ports:
+      {{- range .ports }}
+      - port: {{ .port }}
+        protocol: {{ .protocol | default "TCP" }}
+      {{- end }}
+{{- end }}
